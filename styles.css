@@ -1,0 +1,90 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  min-width: 100vw;
+  overflow-x: auto;
+}
+body {
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  gap: 200px;
+}
+
+/* using various methods to alter the shape of the container 
+  with the help of the 'transform' property: moving, rotating, 
+  increasing the size, change the vertical or horizontal angle of the shape */
+.translate,
+.rotate,
+.scale,
+.skew {
+  width: 560px;
+  height: 240px;
+  background-color: rgb(0, 191, 255);
+}
+.translate {
+  transform: translate(100px, 50px);
+}
+.rotate {
+  transform: rotate(20deg);
+}
+.scale {
+  transform: scale(1.5, 0.75);
+}
+.skew {
+  transform: skew(18deg, 26deg);
+}
+
+/* applying the effect of expanding when hovered, using the 
+  'transition' property (applying the duration and the effect)*/
+.change {
+  width: 350px;
+  height: 200px;
+  background-color: rgb(217, 255, 0);
+  transition: transform 0.63s ease-in-out;
+}
+.change:hover {
+  transform: scale(3, 0.5);
+}
+
+/* Bringing the shape to "life" using animations. We need the 'keyframe' at-rule. 
+  Adjusting the duration, repetiton and effects. Here we change the color,
+  vertical position and the size of our container. Also making it more 
+  transparent in the middle of our animation. */
+.animate {
+  margin-bottom: 250px;
+  width: 386px;
+  height: 248px;
+  background-color: rgb(242, 0, 255);
+  animation: move 4s infinite alternate;
+}
+@keyframes move {
+  0% {
+    transform: translateY(0) scale(1, 1);
+    background-color: rgb(242, 0, 255);
+    opacity: 1;
+  }
+  25% {
+    transform: translateY(0) scale(1, 1);
+    background-color: rgb(0, 81, 255);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(175px) scale(2, 1.5);
+  }
+  75% {
+    transform: translateY(0) scale(1, 1);
+    background-color: rgb(0, 255, 234);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+    background-color: rgb(242, 0, 255);
+    opacity: 1;
+  }
+}
